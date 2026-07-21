@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Ringkasan — BukuKas{% endblock %}
+{% block content %}
+
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Ringkasan</p>
+    <h1>Kondisi kas usahamu</h1>
+  </div>
+  <div class="date-filter">
+    <label>Dari <input type="date" id="filterStart"></label>
+    <label>Sampai <input type="date" id="filterEnd"></label>
+    <button class="btn-secondary" id="applyFilter">Terapkan</button>
+  </div>
+</header>
+
+<section class="summary-cards">
+  <div class="stat-card income-card">
+    <span class="stat-label">Total Pemasukan</span>
+    <span class="stat-value" id="statIncome">Rp 0</span>
+  </div>
+  <div class="stat-card expense-card">
+    <span class="stat-label">Total Pengeluaran</span>
+    <span class="stat-value" id="statExpense">Rp 0</span>
+  </div>
+  <div class="stat-card balance-card">
+    <span class="stat-label">Saldo Akhir</span>
+    <span class="stat-value" id="statBalance">Rp 0</span>
+  </div>
+</section>
+
+<section class="chart-section">
+  <div class="chart-card">
+    <h2>Pemasukan vs Pengeluaran per Kategori</h2>
+    <canvas id="categoryChart" height="260"></canvas>
+  </div>
+  <div class="chart-card">
+    <h2>5 Transaksi Terbaru</h2>
+    <div class="ledger-list" id="recentList">
+      <p class="empty-hint">Memuat…</p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Kategori — BukuKas{% endblock %}
+{% block content %}
+
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Pengaturan</p>
+    <h1>Kategori</h1>
+  </div>
+  <button class="btn-primary" id="newCatBtn">+ Tambah kategori</button>
+</header>
+
+<section class="category-columns">
+  <div class="category-col">
+    <h2 class="col-title income-title">Pemasukan</h2>
+    <div class="category-list" id="incomeCatList"><p class="empty-hint">Memuat…</p></div>
+  </div>
+  <div class="category-col">
+    <h2 class="col-title expense-title">Pengeluaran</h2>
+    <div class="category-list" id="expenseCatList"><p class="empty-hint">Memuat…</p></div>
+  </div>
+</section>
+
+<div class="modal-overlay hidden" id="catModal">
+  <div class="modal modal-sm">
+    <h2>Tambah kategori</h2>
+    <form id="catForm">
+      <label>Nama kategori
+        <input type="text" name="name" required placeholder="misalnya: Penjualan Online">
+      </label>
+      <label>Tipe
+        <select name="type" required>
+          <option value="income">Pemasukan</option>
+          <option value="expense">Pengeluaran</option>
+        </select>
+      </label>
+      <p class="form-error" id="catFormError"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="catCancelBtn">Batal</button>
+        <button type="submit" class="btn-primary">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/categories.js' %}"></script>
+{% endblock %}

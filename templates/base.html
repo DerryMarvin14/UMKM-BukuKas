@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}BukuKas — Pencatatan Keuangan UMKM{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.6.8/axios.min.js"></script>
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="ledger-nav">
+    <div class="brand">
+      <span class="brand-mark">BK</span>
+      <span class="brand-name">BukuKas</span>
+    </div>
+    <nav class="nav-links">
+      <a href="/dashboard/" data-nav="dashboard">Ringkasan</a>
+      <a href="/transaksi/" data-nav="transactions">Transaksi</a>
+      <a href="/kategori/" data-nav="categories">Kategori</a>
+    </nav>
+    <div class="nav-footer">
+      <span class="user-tag" id="navUsername">—</span>
+      <button class="btn-ghost" id="logoutBtn">Keluar</button>
+    </div>
+  </aside>
+
+  <main class="ledger-main">
+    {% block content %}{% endblock %}
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="{% static 'js/api.js' %}"></script>
+<script src="{% static 'js/app.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

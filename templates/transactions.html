@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Transaksi — BukuKas{% endblock %}
+{% block content %}
+
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Buku Kas</p>
+    <h1>Transaksi</h1>
+  </div>
+  <button class="btn-primary" id="newTxBtn">+ Catat transaksi</button>
+</header>
+
+<section class="filter-bar">
+  <select id="filterType">
+    <option value="">Semua tipe</option>
+    <option value="income">Pemasukan</option>
+    <option value="expense">Pengeluaran</option>
+  </select>
+  <select id="filterCategory">
+    <option value="">Semua kategori</option>
+  </select>
+</section>
+
+<section class="ledger-table-wrap">
+  <table class="ledger-table">
+    <thead>
+      <tr>
+        <th>Tanggal</th>
+        <th>Keterangan</th>
+        <th>Kategori</th>
+        <th>Tipe</th>
+        <th class="align-right">Jumlah</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="txTableBody">
+      <tr><td colspan="6" class="empty-hint">Memuat data…</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="modal-overlay hidden" id="txModal">
+  <div class="modal">
+    <h2 id="txModalTitle">Catat transaksi</h2>
+    <form id="txForm">
+      <input type="hidden" name="id">
+      <label>Tipe
+        <select name="type" id="txTypeInput" required>
+          <option value="income">Pemasukan</option>
+          <option value="expense">Pengeluaran</option>
+        </select>
+      </label>
+      <label>Kategori
+        <select name="category" id="txCategoryInput"></select>
+      </label>
+      <label>Jumlah (Rp)
+        <input type="number" name="amount" min="0" step="1" required>
+      </label>
+      <label>Tanggal
+        <input type="date" name="date" required>
+      </label>
+      <label>Keterangan
+        <input type="text" name="description" placeholder="misalnya: penjualan harian">
+      </label>
+      <p class="form-error" id="txFormError"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="txCancelBtn">Batal</button>
+        <button type="submit" class="btn-primary">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/transactions.js' %}"></script>
+{% endblock %}
